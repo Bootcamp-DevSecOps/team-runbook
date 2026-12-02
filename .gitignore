@@ -1,0 +1,8 @@
+# Never commit secrets or keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*-cle
+*-cle.pub
+.env
