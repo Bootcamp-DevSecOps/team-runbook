@@ -7,6 +7,12 @@
   ```
   -rw-r--r-- 1 landry landry 0 Dec  6 13:30 fichiertest.txt
   ```
+  - ici le - signifie qu'il s'agit d'un fichier
+  - ensuite: rw- signifie que le proprietaire peut lire et ecrire 
+  - ensuite  r-- signifie que le groupe peut lire seulement 
+  - et finalement: r-- signifie que les autres(others) ne peuvent que lire
+  - landry landry signifie que le proprietaire est landry et groupe est landry 
+ 
 - **Bad result:** `-rwxrwxrwx` (777): tout le monde pourrait lire, ecrire et executer ce qui serait dangereux. car hor mis le proprietaire d'autres auraient y acces a volonté
 
 ## 2. `id`
