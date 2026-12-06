@@ -2,7 +2,7 @@ C. Is the network OK?
 
 ip a: is my machine configured correctly?
 
-Output.
+Check Output.
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -17,9 +17,9 @@ Output.
     inet6 fe80::215:5dff:fe3d:595e/64 scope link proto kernel_ll
        valid_lft forever preferred_lft forever
 
-Ping -c 4 google.com : Can i reach the network
+Ping -c 4 google.com : Can I reach the network
 
-Output
+Check output
 PING google.com (142.250.154.101) 56(84) bytes of data.
 64 bytes from bt-in-f101.1e100.net (142.250.154.101): icmp_seq=1 ttl=111 time=33.0 ms
 64 bytes from bt-in-f101.1e100.net (142.250.154.101): icmp_seq=2 ttl=111 time=33.7 ms
@@ -31,9 +31,9 @@ PING google.com (142.250.154.101) 56(84) bytes of data.
 rtt min/avg/max/mdev = 31.844/32.645/33.678/0.732 ms
 
 
-nslookup or dig: is the DNS working?
+nslookup google.com or dig google.com: Is the DNS working?
 
-Output
+Check output
 ;; Got recursion not available from 172.18.176.1
 Server:         172.18.176.1
 Address:        172.18.176.1#53
@@ -60,22 +60,32 @@ Name:   google.com
 Address: 2a00:1450:4001:c0f::64
 Name:   google.com
 Address: 2a00:1450:4001:c0f::71
+ 
+dig google.com
+Check output 
+; <<>> DiG 9.20.24-1ubuntu0.5-Ubuntu <<>> google.com
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 6931
+;; flags: qr rd ad; QUERY: 1, ANSWER: 6, AUTHORITY: 0, ADDITIONAL: 0
+;; WARNING: recursion requested but not available
 
 ss -tln : which server are listening on my machine
 
-Output
+Check output
 State                      Recv-Q                     Send-Q                                         Local Address:Port                                         Peer Address:Port
 LISTEN                     0                          511                                                  0.0.0.0:80                                                0.0.0.0:*
 LISTEN                     0                          4096                                              127.0.0.54:53                                                0.0.0.0:*
 LISTEN                     0                          4096                                           127.0.0.53%lo:53                                                0.0.0.0:*
 LISTEN                     0                          511                                                     [::]:80                                                   [::]:*
+
 Bad Results 
 
 ip a:
-Bad result:No ip address is assigned to the network
+Bad result:No ip address is assigned to the network interface
 
-Ping: Computer wont be able to reach the destination on the internet.
+Ping -c 4 google.com: Computer won't be able to reach the destination on the internet.
 
-nslookup/dig: The commputer cannot find the IP address of the website because the DNS isnt working 
+nslookup google.com/dig google.com: The computer can not find the IP address of the website because the DNS isn't working 
 
-ss -tln: No service is listening 
+ss -tln: No services are listening 
