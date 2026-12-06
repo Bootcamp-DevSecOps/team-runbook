@@ -32,3 +32,4 @@
   -rw-------  1 landry landry     0 Dec  6 13:30 fichiertest.txt
   ```
 - **Bad result:** chmod 777 rend le fichier lisible et modifiable par tous. Mais 600 peut aussi poser problème si d'autres utilisateurs doivent lire le fichier.
+- **Fix:** chmod 640 si le group doit lire le fichier ; chmod 600 si c'est seulement moi le proprietaire 
