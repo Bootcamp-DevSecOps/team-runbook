@@ -1,4 +1,4 @@
-##C. Is the network OK?##
+## C. Is the network OK?
 
 ## 1. ip a
 **Check:** Is my machine configured correctly?
@@ -18,12 +18,18 @@ My  Output.
     inet6 fe80::215:5dff:fe3d:595e/64 scope link proto kernel_ll
        valid_lft forever preferred_lft forever
 
-## 2. Ping -c 4 google.com 
+## Bad Results
+
+### 1. ip a
+Bad result: No IP address is assigned to the network interface.
+Meaning: The machine may not be connected to the network.
+
+## 2. ping -c 4 google.com 
 
 **Check:** Can I reach the network
 
-My Output
-PING google.com (142.250.154.101) 56(84) bytes of data.
+My Output.
+ping google.com (142.250.154.101) 56(84) bytes of data.
 64 bytes from bt-in-f101.1e100.net (142.250.154.101): icmp_seq=1 ttl=111 time=33.0 ms
 64 bytes from bt-in-f101.1e100.net (142.250.154.101): icmp_seq=2 ttl=111 time=33.7 ms
 64 bytes from bt-in-f101.1e100.net (142.250.154.101): icmp_seq=3 ttl=111 time=32.1 ms
@@ -33,9 +39,14 @@ PING google.com (142.250.154.101) 56(84) bytes of data.
 4 packets transmitted, 4 received, 0% packet loss, time 3006ms
 rtt min/avg/max/mdev = 31.844/32.645/33.678/0.732 ms
 
-## 3.nslookup google.com and dig google.com
+## Bad Results
+### 2. ping -c 4 google.com
+Bad result: 100% packet loss.
+Meaning: The computer cannot reach the destination.
 
-**Check**: Is the DNS working?
+## 3.nslookup google.com or dig google.com
+
+**Check:** Is the DNS working?
 
 My Output
 ;; Got recursion not available from 172.18.176.1
@@ -65,7 +76,7 @@ Address: 2a00:1450:4001:c0f::64
 Name:   google.com
 Address: 2a00:1450:4001:c0f::71
  
-## dig google.com ##
+## dig google.com 
 **Check output** 
  ; <<>> DiG 9.20.24-1ubuntu0.5-Ubuntu <<>> google.com
 ;; global options: +cmd
@@ -90,9 +101,15 @@ google.com.             0       IN      A       142.250.154.113
 ;; WHEN: Sun Dec 06 19:59:02 CET 2026
 ;; MSG SIZE  rcvd: 134
 
+## Bad Results
+
+### 3. nslookup google.com or dig google.com
+Bad result: NXDOMAIN.
+Meaning: The DNS server cannot find the requested domain.
+
 ## 4.ss -tln 
 
-*Checks**: which services are listening on my machine
+**Checks**: which services are listening on my machine
 
 My Output
 State                      Recv-Q                     Send-Q                                         Local Address:Port                                         Peer Address:Port
@@ -103,18 +120,6 @@ LISTEN                     0                          511                       
 
 
 ## Bad Results
-
-### 1. ip a
-Bad result: No IP address is assigned to the network interface.
-Meaning: The machine may not be connected to the network.
-
-### 2. ping -c 4 google.com
-Bad result: 100% packet loss.
-Meaning: The computer cannot reach the destination.
-
-### 3. nslookup google.com or dig google.com
-Bad result: NXDOMAIN.
-Meaning: The DNS server cannot find the requested domain.
 
 ### 4. ss -tln
 Bad result: No services are listening.
